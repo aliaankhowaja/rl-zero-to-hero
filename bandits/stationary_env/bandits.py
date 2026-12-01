@@ -34,7 +34,7 @@ def main():
     rand = random.Random(42)
     steps = 1000
     run_count = 2000
-    for i, epsilon in enumerate([0, 0.01, 0.1]):
+    for i, epsilon in enumerate([0, 0.1, 0.01]):
         avg_reward.append([])
         optimal_action.append([])
 
@@ -54,6 +54,7 @@ def main():
     plt.plot(avg_reward[0], label='ε = 0')
     plt.plot(avg_reward[1], label='ε = 0.1')
     plt.plot(avg_reward[2], label='ε = 0.01')
+    plt.title('Average Reward')
     plt.legend()
     plt.savefig("average_reward.png", dpi=300, bbox_inches="tight")
 
@@ -62,6 +63,7 @@ def main():
     plt.plot(optimal_action[0], label='ε = 0')
     plt.plot(optimal_action[1], label='ε = 0.1')
     plt.plot(optimal_action[2], label='ε = 0.01')
+    plt.title('Optimal Action')
     plt.legend()
     plt.savefig("optimal_action.png", dpi=300, bbox_inches="tight")
 
