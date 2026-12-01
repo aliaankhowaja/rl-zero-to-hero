@@ -12,7 +12,7 @@ class Arm():
         self.k += 1
         reward = self.rand.gauss(self.mean)
         if constant:
-            self.value += 0.05 * (reward - self.value)
+            self.value += 0.1 * (reward - self.value)
         else:
             self.value += 1.0 / self.k * (reward - self.value)
         return reward
